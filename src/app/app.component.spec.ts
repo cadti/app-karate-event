@@ -1,29 +1,66 @@
+import { provideHttpClient } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
+
 import { AppComponent } from './app.component';
+import { evento } from './evento.config';
 
 describe('AppComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [AppComponent],
+      providers: [provideHttpClient(), provideHttpClientTesting()]
     }).compileComponents();
   });
 
-  it('should create the app', () => {
-    const fixture = TestBed.createComponent(AppComponent);
-    const app = fixture.componentInstance;
-    expect(app).toBeTruthy();
-  });
-
-  it(`should have the 'app-karate-event' title`, () => {
-    const fixture = TestBed.createComponent(AppComponent);
-    const app = fixture.componentInstance;
-    expect(app.title).toEqual('app-karate-event');
-  });
-
-  it('should render title', () => {
+  it('exibe o título do curso e as seis artes', () => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, app-karate-event');
+    const pagina = fixture.nativeElement as HTMLElement;
+    expect(pagina.querySelector('h1')?.textContent).toContain('Biomecânica nos Katas');
+    expect(pagina.querySelectorAll('.galeria img').length).toBe(6);
+  });
+
+  it('valida o arquivo, preserva os dados após erro e limpa o formulário após sucesso', async () => {
+    const fixture = TestBed.createComponent(AppComponent);
+    fixture.detectChanges();
+    const app = fixture.componentInstance;
+    const http = TestBed.inject(HttpTestingController);
+    const input = fixture.nativeElement.querySelector('#comprovante') as HTMLInputElement;
+    const dados = {
+      nomeCompleto: 'Maria Silva',
+      email: 'maria@example.com',
+      telefone: '(11) 98765-4321',
+      graduacao: '2º Kyu',
+      associacao: 'Associação de teste'
+    };
+    app.form.patchValue({
+      ...dados,
+      comprovante: new File(['teste'], 'teste.txt', { type: 'text/plain' })
+    });
+    await app.inscrever(input);
+    expect(app.form.controls.comprovante.hasError('tipo')).toBeTrue();
+    http.expectNone(evento.inscricoesUrl);
+
+    app.form.controls.comprovante.setValue(new File(['%PDF-1.4'], 'pix.pdf', { type: 'application/pdf' }));
+    const primeiroEnvio = app.inscrever(input);
+    expect(app.estado()).toBe('enviando');
+    await app.inscrever(input);
+    const requisicao = http.expectOne({ method: 'POST', url: evento.inscricoesUrl });
+    const corpo = requisicao.request.body as FormData;
+    expect(JSON.parse(corpo.get('dados') as string)).toEqual(dados);
+    expect((corpo.get('comprovante') as File).name).toBe('pix.pdf');
+    requisicao.flush(null, { status: 500, statusText: 'Erro' });
+    await primeiroEnvio;
+    expect(app.estado()).toBe('erro');
+    expect(app.form.controls.email.value).toBe(dados.email);
+
+    const segundoEnvio = app.inscrever(input);
+    http.expectOne(evento.inscricoesUrl).flush(null, { status: 201, statusText: 'Criado' });
+    await segundoEnvio;
+    expect(app.estado()).toBe('sucesso');
+    expect(app.form.controls.email.value).toBe('');
+    expect(app.form.controls.comprovante.value).toBeNull();
+    http.verify();
   });
 });

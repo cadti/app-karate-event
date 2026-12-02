@@ -1,0 +1,8 @@
+{
+  "/api/inscricoes": {
+    "target": "http://127.0.0.1:8090",
+    "pathRewrite": {
+      "^/api/inscricoes$": "/appcadapi/api/v1/inscricoes"
+    }
+  }
+}

@@ -1,1 +1,89 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  color-scheme: light;
+  font-family: system-ui, sans-serif;
+  color: #101e33;
+  background: #fff;
+  --navy: #091526;
+  --red: #bb172c;
+  --light: #f3f5f8;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: inherit; }
+button, input, select { font: inherit; }
+img { display: block; max-width: 100%; height: auto; }
+:focus-visible { outline: 3px solid #5789d5; outline-offset: 4px; }
+
+app-root {
+  .container { width: min(1120px, calc(100% - 2.5rem)); margin-inline: auto; }
+  .barra { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem 2rem; padding-block: 1rem; }
+  .cabecalho, .escuro { background: var(--navy); color: #fff; }
+  .marca { font-weight: 800; text-decoration: none; }
+  nav { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; }
+  nav a { text-decoration: none; }
+  nav a:hover { text-decoration: underline; }
+  .hero { padding-block: clamp(2.5rem, 7vw, 6rem); color: #fff; background: radial-gradient(ellipse at 78% 36%, #1b3453, var(--navy) 65%); border-top: 1px solid #293951; }
+  .duas-colunas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: clamp(1.6rem, 5vw, 5rem); }
+  h1, h2, h3 { margin: 0; line-height: 1.02; letter-spacing: -.04em; }
+  h1 { font-size: clamp(2.55rem, 7.2vw, 6rem); }
+  h1 em { display: block; color: #ff5362; }
+  h2 { font-size: clamp(2.15rem, 5vw, 4rem); }
+  h3 { font-size: 1.75rem; }
+  .selo { color: var(--red); margin: 0 0 .85rem; font-size: .83rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+  .hero .selo, .escuro .selo { color: #ff7b85; }
+  .intro, .resumo { font-size: clamp(1.05rem, 2vw, 1.3rem); line-height: 1.6; max-width: 47ch; }
+  .local-colunas {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) clamp(112px, 16vw, 176px) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(1rem, 4vw, 3rem);
+  }
+  .logo-dojo {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    padding: 4px;
+    object-fit: contain;
+    border-radius: .5rem;
+    background: #fff;
+  }
+  .intro { color: #e3eaf5; }
+  .data { font-weight: 750; margin: 1.5rem 0; }
+  .capa { width: min(100%, 410px); aspect-ratio: 4 / 5; object-fit: contain; justify-self: center; filter: drop-shadow(0 14px 28px #0008); }
+  .secao { padding-block: clamp(2.75rem, 7vw, 5.75rem); }
+  .claro { background: var(--light); }
+  .trajetoria { list-style: none; margin: 0; padding: 0; }
+  .trajetoria li { padding: .65rem 0 .65rem .85rem; border-bottom: 1px solid #ced6e2; border-left: 3px solid var(--red); line-height: 1.4; }
+  .retrato { max-width: min(100%, 310px); margin-top: 1rem; }
+  address { font-style: normal; line-height: 1.6; margin-top: .65rem; }
+  .inscricao { align-items: start; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }
+  .pagamento, form { padding: clamp(1rem, 3vw, 2rem); border: 1px solid #cdd6e2; border-radius: .75rem; background: #fff; }
+  .valor { margin: 0 0 1rem; font-size: 2.2rem; font-weight: 850; }
+  fieldset { padding: 0; margin: 0; border: 0; min-inline-size: 0; }
+  legend { padding: 0; margin-bottom: 1.2rem; font-size: 1.2rem; font-weight: 800; }
+  .campos, .galeria { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .largo { grid-column: 1 / -1; }
+  label { display: block; margin-bottom: .35rem; font-weight: 650; }
+  input, select { width: 100%; min-width: 0; padding: .66rem; border: 1px solid #76869b; border-radius: .35rem; background: #fff; color: inherit; }
+  input[aria-invalid="true"], select[aria-invalid="true"] { border-color: var(--red); }
+  small { display: block; margin-top: .35rem; }
+  .erro { color: #a11227; font-weight: 650; }
+  .sucesso { color: #1a6343; font-weight: 750; }
+  .pagamento p:empty { display: none; }
+  .botao { display: inline-flex; align-items: center; justify-content: center; gap: .7rem; min-height: 44px; padding: .65rem 1.25rem; border: 1px solid transparent; border-radius: .35rem; color: #fff; background: var(--red); font-weight: 800; text-decoration: none; cursor: pointer; }
+  .botao:hover { background: #a01225; }
+  .botao:disabled { opacity: .65; cursor: wait; }
+  form .botao, .pagamento .botao { margin-top: 1rem; }
+  .botao.secundario { color: var(--navy); background: #edf2fa; border-color: #aebbd0; }
+  .galeria { grid-template-columns: repeat(3, minmax(0, 1fr)); list-style: none; margin: 1.4rem 0 0; padding: 0; }
+  .galeria a { display: block; }
+  .galeria img { width: 100%; aspect-ratio: 4 / 5; object-fit: contain; background: var(--navy); }
+  @media (max-width: 720px) {
+    .local-colunas { grid-template-columns: clamp(88px, 25vw, 144px) minmax(0, 1fr); }
+    .local-data { grid-column: 1 / -1; }
+    .local-colunas h3 { font-size: clamp(1.2rem, 4.5vw, 1.75rem); }
+    .duas-colunas, .inscricao { grid-template-columns: minmax(0, 1fr); }
+    .galeria { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 460px) { .campos { grid-template-columns: minmax(0, 1fr); } }
+}
