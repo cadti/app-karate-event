@@ -1,5 +1,5 @@
 export const evento = {
-  inscricoesUrl: '/api/inscricoes',
+  inscricoesUrl: '/appcadapi/api/v1/inscricoes',
   pix: 'gilmar_ryu@hotmail.com',
   whatsapp: 'https://wa.me/5511976155788',
   telefone: '(11) 97615-5788',
