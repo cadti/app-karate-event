@@ -1,0 +1,67 @@
+<main class="admin-inscricoes" [attr.aria-busy]="ocupado()">
+  <header class="admin-barra">
+    <div class="container">
+      <a routerLink="/">← Voltar para o evento</a>
+      @if (resultado()) {
+        <button class="botao secundario" type="button" (click)="sair()" [disabled]="ocupado()">Sair</button>
+      }
+    </div>
+  </header>
+  <div class="container admin-conteudo">
+    @if (!resultado()) {
+      <img class="admin-logo" src="evento/ryu-kai.webp" alt="" width="96" height="96">
+    }
+    <h1>Inscrições Ryu Kai</h1>
+    @if (erro()) { <p class="erro" role="alert">{{ erro() }}</p> }
+    @if (resultado(); as resultado) {
+      @if (arquivo(); as arquivo) {
+        <div class="admin-arquivo" role="status">
+          <a class="botao" [href]="arquivo.url" target="_blank" rel="noopener noreferrer">Abrir comprovante</a>
+          <a class="botao secundario" [href]="arquivo.url" [download]="arquivo.nome">Baixar</a>
+          <button class="botao secundario" type="button" (click)="fecharArquivo()">Fechar</button>
+        </div>
+      }
+      @if (resultado.inscricoes.length) {
+        <div class="admin-tabela" tabindex="0" role="region" aria-label="Tabela de inscritos">
+          <table>
+            <thead><tr>
+              <th scope="col">Nome</th><th scope="col">E-mail</th><th scope="col">Telefone</th>
+              <th scope="col">Graduação</th><th scope="col">Associação</th>
+              <th scope="col">Recebida em</th><th scope="col">Comprovante</th>
+            </tr></thead>
+            <tbody>
+              @for (inscricao of resultado.inscricoes; track inscricao.id) {
+                <tr>
+                  <td>{{ inscricao.nomeCompleto }}</td><td>{{ inscricao.email }}</td>
+                  <td>{{ inscricao.telefone }}</td><td>{{ inscricao.graduacao }}</td>
+                  <td>{{ inscricao.associacao }}</td>
+                  <td>{{ inscricao.recebidaEm | date:'dd/MM/yyyy HH:mm':'-0300' }}</td>
+                  <td><button class="botao secundario" type="button" (click)="verComprovante(inscricao)"
+                    [attr.aria-label]="'Ver comprovante de ' + inscricao.nomeCompleto" [disabled]="ocupado()">Ver</button></td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+        <nav aria-label="Páginas de inscritos">
+          <button class="botao secundario" type="button" (click)="carregar(pagina() - 1)" [disabled]="pagina() === 0 || ocupado()">Anterior</button>
+          <span>Página {{ pagina() + 1 }}</span>
+          <button class="botao secundario" type="button" (click)="carregar(pagina() + 1)" [disabled]="!resultado.temProxima || ocupado()">Próxima</button>
+        </nav>
+      } @else {
+        <p>Nenhuma inscrição recebida.</p>
+      }
+    } @else {
+      <form [formGroup]="form" (ngSubmit)="entrar()">
+        <fieldset [disabled]="ocupado()">
+          <legend>Entre com sua conta do appcad</legend>
+          <label for="login">Usuário</label>
+          <input id="login" formControlName="login" autocomplete="username" required>
+          <label for="password">Senha</label>
+          <input id="password" type="password" formControlName="password" autocomplete="current-password" required>
+          <button class="botao" type="submit" [disabled]="form.invalid">{{ ocupado() ? 'Entrando…' : 'Entrar' }}</button>
+        </fieldset>
+      </form>
+    }
+  </div>
+</main>

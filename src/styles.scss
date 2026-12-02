@@ -87,3 +87,60 @@ app-root {
   }
   @media (max-width: 460px) { .campos { grid-template-columns: minmax(0, 1fr); } }
 }
+
+.admin-inscricoes {
+  --admin-superficie: #211c1a;
+  --admin-borda: #69534b;
+  --admin-destaque: #ffb59d;
+  min-height: 100vh;
+  background: #151210;
+  color: #f8ede9;
+  color-scheme: dark;
+
+  :focus-visible { outline-color: var(--admin-destaque); }
+  .admin-barra {
+    border-bottom: 1px solid var(--admin-borda);
+    background: var(--admin-superficie);
+
+    .container {
+      min-height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    a { text-underline-offset: .2em; }
+  }
+  .admin-conteudo { padding-block: clamp(2rem, 6vw, 4rem); }
+  .admin-conteudo:has(form) { max-width: 28rem; }
+  .admin-conteudo:has(form) h1 { text-align: center; }
+  .admin-logo {
+    margin-inline: auto;
+    padding: 5px;
+    object-fit: contain;
+    border-radius: 1rem;
+    background: #fff;
+  }
+  h1 { margin: 1rem 0 1.5rem; font-size: clamp(2rem, 5vw, 3rem); }
+  form, .admin-tabela, .admin-arquivo {
+    background: var(--admin-superficie);
+    border: 1px solid var(--admin-borda);
+    border-radius: 1rem;
+  }
+  form {
+    label:not(:first-of-type) { margin-top: 1rem; }
+    input { background: #191513; border-color: #a4897f; }
+    .botao { width: 100%; }
+  }
+  .botao { border-radius: 999px; background: var(--admin-destaque); color: #441808; }
+  .botao.secundario { background: #362823; color: #ffdbcf; border-color: var(--admin-borda); }
+  .botao:not(:disabled):hover { filter: brightness(1.12); }
+  .erro { color: #ffb4ab; }
+  .admin-tabela { overflow-x: auto; margin-block: 1rem; }
+  table { border-collapse: collapse; width: 100%; text-align: left; }
+  th, td { padding: .75rem; border-bottom: 1px solid var(--admin-borda); }
+  th { background: #362823; color: #ffdbcf; }
+  tbody tr:last-child td { border-bottom: 0; }
+  nav, .admin-arquivo { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem; margin-block: 1rem; }
+  .admin-arquivo { padding: .75rem; }
+}

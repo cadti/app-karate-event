@@ -18,7 +18,7 @@ const tiposComprovante = new Map([
 ]);
 
 @Component({
-  selector: 'app-root',
+  selector: 'app-evento',
   standalone: true,
   imports: [ReactiveFormsModule],
   templateUrl: './app.component.html',
