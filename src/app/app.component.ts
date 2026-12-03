@@ -35,14 +35,14 @@ export class AppComponent {
   readonly campos = [
     { id: 'nomeCompleto', label: 'Nome completo', type: 'text', autocomplete: 'name', max: 150, erro: 'Informe seu nome completo.' },
     { id: 'email', label: 'E-mail', type: 'email', autocomplete: 'email', max: 254, erro: 'Informe um e-mail válido.' },
-    { id: 'telefone', label: 'Telefone', type: 'tel', autocomplete: 'tel', max: 25, erro: 'Informe um telefone com DDD.' },
+    { id: 'telefone', label: 'Telefone', erro: 'Informe 10 ou 11 dígitos, incluindo o DDD.' },
     { id: 'graduacao', label: 'Kyu ou Dan (graduação)', erro: 'Informe sua graduação.' },
     { id: 'associacao', label: 'Associação', type: 'text', autocomplete: 'organization', max: 150, erro: 'Informe sua associação.' }
   ] as const;
   readonly form = this.fb.group({
     nomeCompleto: ['', [Validators.required, Validators.pattern(/\S+\s+\S[\s\S]*/), Validators.maxLength(150)]],
     email: ['', [Validators.required, Validators.email, Validators.maxLength(254)]],
-    telefone: ['', [Validators.required, Validators.pattern(/^(?:\+55\s*)?\(?\d{2}\)?[ .-]?\d{4,5}[ .-]?\d{4}$/)]],
+    telefone: ['', [Validators.required, Validators.pattern(/^\d{10,11}$/)]],
     graduacao: ['', [
       Validators.required,
       (control: AbstractControl<string>) => graduacoes.includes(control.value) ? null : { graduacaoInvalida: true }
@@ -79,6 +79,18 @@ export class AppComponent {
     { arquivo: 'inscricoes', legenda: 'Inscrições abertas' },
     { arquivo: 'cartaz', legenda: 'Cartaz do evento' }
   ];
+
+  limitarTelefone(input: HTMLInputElement): void {
+    const original = input.value;
+    const nacional = original.trimStart().replace(/^\+55/, '');
+    const digitos = nacional.replace(/\D/g, '').slice(0, 11);
+    if (original === digitos) return;
+
+    const cursor = input.selectionStart ?? original.length;
+    const digitosAntes = original.slice(0, cursor).trimStart().replace(/^\+55/, '').replace(/\D/g, '').length;
+    this.form.controls.telefone.setValue(digitos);
+    input.setSelectionRange(digitosAntes, digitosAntes);
+  }
 
   selecionarComprovante(input: HTMLInputElement): void {
     const controle = this.form.controls.comprovante;

@@ -30,7 +30,7 @@ describe('AppComponent', () => {
     const dados = {
       nomeCompleto: 'Maria Silva',
       email: 'maria@example.com',
-      telefone: '(11) 98765-4321',
+      telefone: '11987654321',
       graduacao: '2º Kyu',
       associacao: 'Associação de teste'
     };
@@ -38,6 +38,11 @@ describe('AppComponent', () => {
       ...dados,
       comprovante: new File(['teste'], 'teste.txt', { type: 'text/plain' })
     });
+    const telefone = fixture.nativeElement.querySelector('#telefone') as HTMLInputElement;
+    telefone.value = '+55 (11) 98765-4321';
+    telefone.dispatchEvent(new Event('input'));
+    expect(telefone.value).toBe(dados.telefone);
+    expect(app.form.controls.telefone.value).toBe(dados.telefone);
     await app.inscrever(input);
     expect(app.form.controls.comprovante.hasError('tipo')).toBeTrue();
     http.expectNone(evento.inscricoesUrl);

@@ -108,6 +108,10 @@
                         <option [value]="graduacao">{{ graduacao }}</option>
                       }
                     </select>
+                  } @else if (campo.id === 'telefone') {
+                    <input id="telefone" #telefone type="tel" inputmode="numeric" autocomplete="tel-national"
+                      formControlName="telefone" placeholder="11912349876" required (input)="limitarTelefone(telefone)"
+                      [attr.aria-invalid]="invalido" [attr.aria-describedby]="invalido ? 'telefone-erro' : null">
                   } @else {
                     <input [id]="campo.id" [type]="campo.type" [attr.autocomplete]="campo.autocomplete"
                       [attr.maxlength]="campo.max" [formControlName]="campo.id" required
