@@ -67,74 +67,83 @@
   </section>
 
   <section class="secao claro" id="inscricao">
-    <div class="container duas-colunas inscricao">
-      <div>
-        <p class="selo">Vagas limitadas</p>
-        <h2>Inscrição</h2>
-        <p class="resumo">Pague via Pix e anexe o comprovante ao enviar seus dados.</p>
-        <div class="pagamento">
-          <p class="valor">R$ 80,00</p>
-          <label for="pix">Chave Pix</label>
-          <input id="pix" #chavePix [value]="evento.pix" readonly>
-          <button class="botao secundario" type="button" (click)="copiarPix(chavePix)">Copiar Pix</button>
-          <p role="status">{{ mensagemPix() }}</p>
+    @if (estado() === 'sucesso') {
+      <div class="container">
+        <div class="confirmacao-inscricao" role="status">
+          <h2>Inscrição enviada com sucesso!</h2>
+          @if (codigoInscricao(); as codigo) {
+            <p>Guarde seu código de inscrição.</p>
+            <strong class="codigo-inscricao">{{ codigo }}</strong>
+          }
         </div>
       </div>
+    } @else {
+      <div class="container duas-colunas inscricao">
+        <div>
+          <p class="selo">Vagas limitadas</p>
+          <h2>Inscrição</h2>
+          <p class="resumo">Pague via Pix e anexe o comprovante ao enviar seus dados.</p>
+          <div class="pagamento">
+            <p class="valor">R$ 80,00</p>
+            <label for="pix">Chave Pix</label>
+            <input id="pix" #chavePix [value]="evento.pix" readonly>
+            <button class="botao secundario" type="button" (click)="copiarPix(chavePix)">Copiar Pix</button>
+            <p role="status">{{ mensagemPix() }}</p>
+          </div>
+        </div>
 
-      <form [formGroup]="form" (ngSubmit)="inscrever(comprovante)" [attr.aria-busy]="estado() === 'enviando'" novalidate>
-        <fieldset [disabled]="estado() === 'enviando'">
-          <legend>Dados do participante</legend>
-          <div class="campos">
-            @for (campo of campos; track campo.id) {
-              @let invalido = form.controls[campo.id].touched && form.controls[campo.id].invalid;
-              <div class="campo" [class.largo]="campo.id === 'nomeCompleto'">
-                <label [for]="campo.id">{{ campo.label }}</label>
-                @if (campo.id === 'graduacao') {
-                  <select id="graduacao" formControlName="graduacao" required
-                    [attr.aria-invalid]="invalido" [attr.aria-describedby]="invalido ? 'graduacao-erro' : null">
-                    <option value="" disabled>Selecione sua graduação</option>
-                    @for (graduacao of graduacoes; track graduacao) {
-                      <option [value]="graduacao">{{ graduacao }}</option>
-                    }
-                  </select>
-                } @else {
-                  <input [id]="campo.id" [type]="campo.type" [attr.autocomplete]="campo.autocomplete"
-                    [attr.maxlength]="campo.max" [formControlName]="campo.id" required
-                    [attr.aria-invalid]="invalido" [attr.aria-describedby]="invalido ? campo.id + '-erro' : null">
-                }
-                @if (invalido) {
-                  <small class="erro" [id]="campo.id + '-erro'">{{ campo.erro }}</small>
+        <form [formGroup]="form" (ngSubmit)="inscrever(comprovante)" [attr.aria-busy]="estado() === 'enviando'" novalidate>
+          <fieldset [disabled]="estado() === 'enviando'">
+            <legend>Dados do participante</legend>
+            <div class="campos">
+              @for (campo of campos; track campo.id) {
+                @let invalido = form.controls[campo.id].touched && form.controls[campo.id].invalid;
+                <div class="campo" [class.largo]="campo.id === 'nomeCompleto'">
+                  <label [for]="campo.id">{{ campo.label }}</label>
+                  @if (campo.id === 'graduacao') {
+                    <select id="graduacao" formControlName="graduacao" required
+                      [attr.aria-invalid]="invalido" [attr.aria-describedby]="invalido ? 'graduacao-erro' : null">
+                      <option value="" disabled>Selecione sua graduação</option>
+                      @for (graduacao of graduacoes; track graduacao) {
+                        <option [value]="graduacao">{{ graduacao }}</option>
+                      }
+                    </select>
+                  } @else {
+                    <input [id]="campo.id" [type]="campo.type" [attr.autocomplete]="campo.autocomplete"
+                      [attr.maxlength]="campo.max" [formControlName]="campo.id" required
+                      [attr.aria-invalid]="invalido" [attr.aria-describedby]="invalido ? campo.id + '-erro' : null">
+                  }
+                  @if (invalido) {
+                    <small class="erro" [id]="campo.id + '-erro'">{{ campo.erro }}</small>
+                  }
+                </div>
+              }
+
+              @let arquivo = form.controls.comprovante;
+              <div class="campo largo">
+                <label for="comprovante">Comprovante de pagamento</label>
+                <input id="comprovante" #comprovante type="file" accept=".pdf,.jpg,.jpeg,.png" required
+                  (change)="selecionarComprovante(comprovante)"
+                  [attr.aria-invalid]="arquivo.touched && arquivo.invalid"
+                  [attr.aria-describedby]="arquivo.touched && arquivo.invalid ? 'arquivo-dica arquivo-erro' : 'arquivo-dica'">
+                <small id="arquivo-dica">PDF, JPG ou PNG, até 5 MB.</small>
+                @if (arquivo.touched && arquivo.invalid) {
+                  <small class="erro" id="arquivo-erro">
+                    @if (arquivo.hasError('required')) { Anexe o comprovante. }
+                    @else if (arquivo.hasError('tipo')) { Selecione um arquivo PDF, JPG ou PNG. }
+                    @else { Selecione um arquivo com conteúdo e de até 5 MB. }
+                  </small>
                 }
               </div>
-            }
-
-            @let arquivo = form.controls.comprovante;
-            <div class="campo largo">
-              <label for="comprovante">Comprovante de pagamento</label>
-              <input id="comprovante" #comprovante type="file" accept=".pdf,.jpg,.jpeg,.png" required
-                (change)="selecionarComprovante(comprovante)"
-                [attr.aria-invalid]="arquivo.touched && arquivo.invalid"
-                [attr.aria-describedby]="arquivo.touched && arquivo.invalid ? 'arquivo-dica arquivo-erro' : 'arquivo-dica'">
-              <small id="arquivo-dica">PDF, JPG ou PNG, até 5 MB.</small>
-              @if (arquivo.touched && arquivo.invalid) {
-                <small class="erro" id="arquivo-erro">
-                  @if (arquivo.hasError('required')) { Anexe o comprovante. }
-                  @else if (arquivo.hasError('tipo')) { Selecione um arquivo PDF, JPG ou PNG. }
-                  @else { Selecione um arquivo com conteúdo e de até 5 MB. }
-                </small>
-              }
             </div>
+            <button class="botao" type="submit">{{ estado() === 'enviando' ? 'Enviando inscrição…' : 'Enviar inscrição' }}</button>
+          </fieldset>
+          <div role="alert">
+            @if (estado() === 'erro') { <p class="erro">O envio não foi concluído. Tente novamente ou fale com o Gilmar pelo WhatsApp.</p> }
           </div>
-          <button class="botao" type="submit">{{ estado() === 'enviando' ? 'Enviando inscrição…' : 'Enviar inscrição' }}</button>
-        </fieldset>
-        <div role="status">
-          @if (estado() === 'sucesso') { <p class="sucesso">Inscrição enviada com sucesso.</p> }
-        </div>
-        <div role="alert">
-          @if (estado() === 'erro') { <p class="erro">O envio não foi concluído. Tente novamente ou fale com o Gilmar pelo WhatsApp.</p> }
-        </div>
-      </form>
-    </div>
+        </form>
+      </div>
+    }
   </section>
 
   <section class="secao" aria-labelledby="artes">

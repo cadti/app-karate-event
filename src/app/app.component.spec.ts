@@ -56,9 +56,12 @@ describe('AppComponent', () => {
     expect(app.form.controls.email.value).toBe(dados.email);
 
     const segundoEnvio = app.inscrever(input);
-    http.expectOne(evento.inscricoesUrl).flush(null, { status: 201, statusText: 'Criado' });
+    http.expectOne(evento.inscricoesUrl).flush({ codigo: 'RK-123456' }, { status: 201, statusText: 'Criado' });
     await segundoEnvio;
+    fixture.detectChanges();
     expect(app.estado()).toBe('sucesso');
+    expect(fixture.nativeElement.querySelector('#inscricao form')).toBeNull();
+    expect(fixture.nativeElement.querySelector('.codigo-inscricao').textContent).toContain('RK-123456');
     expect(app.form.controls.email.value).toBe('');
     expect(app.form.controls.comprovante.value).toBeNull();
     http.verify();

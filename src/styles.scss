@@ -68,7 +68,9 @@ app-root {
   input[aria-invalid="true"], select[aria-invalid="true"] { border-color: var(--red); }
   small { display: block; margin-top: .35rem; }
   .erro { color: #a11227; font-weight: 650; }
-  .sucesso { color: #1a6343; font-weight: 750; }
+  .confirmacao-inscricao { padding: clamp(1.25rem, 4vw, 2.5rem); background: #fff; border: 1px solid #cdd6e2; border-radius: .75rem; }
+  .confirmacao-inscricao h2 { color: #1a6343; font-size: clamp(1.7rem, 4vw, 2.75rem); }
+  .codigo-inscricao { display: inline-block; padding: .65rem 1rem; border-radius: .35rem; background: #e9f5ee; color: #164a33; font: 800 clamp(1.4rem, 4vw, 2rem) ui-monospace, monospace; }
   .pagamento p:empty { display: none; }
   .botao { display: inline-flex; align-items: center; justify-content: center; gap: .7rem; min-height: 44px; padding: .65rem 1.25rem; border: 1px solid transparent; border-radius: .35rem; color: #fff; background: var(--red); font-weight: 800; text-decoration: none; cursor: pointer; }
   .botao:hover { background: #a01225; }

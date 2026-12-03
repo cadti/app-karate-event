@@ -29,6 +29,7 @@ export class AppComponent {
   private readonly fb = inject(FormBuilder).nonNullable;
   readonly evento = evento;
   readonly estado = signal<'inicial' | 'enviando' | 'sucesso' | 'erro'>('inicial');
+  readonly codigoInscricao = signal<string | null>(null);
   readonly mensagemPix = signal('');
   readonly graduacoes = graduacoes;
   readonly campos = [
@@ -97,7 +98,7 @@ export class AppComponent {
   }
 
   async inscrever(input: HTMLInputElement): Promise<void> {
-    if (this.estado() === 'enviando') return;
+    if (this.estado() === 'enviando' || this.estado() === 'sucesso') return;
     this.estado.set('inicial');
     const { comprovante, ...campos } = this.form.getRawValue();
     const dados = {
@@ -119,7 +120,8 @@ export class AppComponent {
     this.estado.set('enviando');
 
     try {
-      await firstValueFrom(this.http.post(evento.inscricoesUrl, body));
+      const resposta = await firstValueFrom(this.http.post<{ codigo?: string } | null>(evento.inscricoesUrl, body));
+      this.codigoInscricao.set(resposta?.codigo ?? null);
       this.form.reset();
       input.value = '';
       this.estado.set('sucesso');
