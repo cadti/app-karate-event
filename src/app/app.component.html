@@ -66,7 +66,7 @@
     </div>
   </section>
 
-  <section class="secao claro" id="inscricao">
+  <section class="secao claro" id="inscricao" #secaoInscricao tabindex="-1">
     @if (estado() === 'sucesso') {
       <div class="container">
         <div class="confirmacao-inscricao" role="status">
@@ -148,6 +148,15 @@
         </form>
       </div>
     }
+    <dialog #dialogoConfirmacao class="confirmacao-inscricao dialogo-confirmacao"
+      aria-labelledby="titulo-dialogo-confirmacao" (close)="secaoInscricao.focus()">
+      <h2 id="titulo-dialogo-confirmacao">Inscrição enviada com sucesso!</h2>
+      @if (codigoInscricao(); as codigo) {
+        <p>Guarde seu código de inscrição.</p>
+        <strong class="codigo-inscricao">{{ codigo }}</strong>
+      }
+      <button class="botao" type="button" autofocus (click)="dialogoConfirmacao.close()">Fechar</button>
+    </dialog>
   </section>
 
   <section class="secao" aria-labelledby="artes">

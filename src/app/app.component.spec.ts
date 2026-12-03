@@ -66,7 +66,13 @@ describe('AppComponent', () => {
     fixture.detectChanges();
     expect(app.estado()).toBe('sucesso');
     expect(fixture.nativeElement.querySelector('#inscricao form')).toBeNull();
-    expect(fixture.nativeElement.querySelector('.codigo-inscricao').textContent).toContain('RK-123456');
+    const dialogo = fixture.nativeElement.querySelector('dialog') as HTMLDialogElement;
+    expect(dialogo.open).toBeTrue();
+    expect(dialogo.querySelector('.codigo-inscricao')?.textContent).toContain('RK-123456');
+    dialogo.querySelector('button')?.click();
+    expect(dialogo.open).toBeFalse();
+    expect(fixture.nativeElement.querySelector('.confirmacao-inscricao:not(dialog) .codigo-inscricao').textContent)
+      .toContain('RK-123456');
     expect(app.form.controls.email.value).toBe('');
     expect(app.form.controls.comprovante.value).toBeNull();
     http.verify();

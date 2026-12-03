@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import { Component, inject, signal } from '@angular/core';
+import { Component, ElementRef, ViewChild, inject, signal } from '@angular/core';
 import { AbstractControl, FormBuilder, FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { firstValueFrom } from 'rxjs';
 
@@ -25,6 +25,9 @@ const tiposComprovante = new Map([
   styleUrl: './app.component.scss'
 })
 export class AppComponent {
+  @ViewChild('dialogoConfirmacao', { static: true })
+  private dialogoConfirmacao!: ElementRef<HTMLDialogElement>;
+
   private readonly http = inject(HttpClient);
   private readonly fb = inject(FormBuilder).nonNullable;
   readonly evento = evento;
@@ -136,9 +139,12 @@ export class AppComponent {
       this.codigoInscricao.set(resposta?.codigo ?? null);
       this.form.reset();
       input.value = '';
-      this.estado.set('sucesso');
     } catch {
       this.estado.set('erro');
+      return;
     }
+
+    this.estado.set('sucesso');
+    this.dialogoConfirmacao.nativeElement.showModal();
   }
 }
